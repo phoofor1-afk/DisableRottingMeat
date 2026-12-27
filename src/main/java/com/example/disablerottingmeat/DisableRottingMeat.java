@@ -16,7 +16,7 @@ import net.minecraft.world.level.chunk.LevelChunk;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.event.level.BlockEvent;
-import net.neoforged.neoforge.event.level.LevelChunkEvent;
+import net.neoforged.neoforge.event.level.ChunkEvent;
 
 /**
  * NeoForge 1.21.1 companion mod for TheBigThree.
@@ -34,7 +34,7 @@ public final class DisableRottingMeat {
     public DisableRottingMeat() {
     }
 
-    @EventBusSubscriber(modid = MOD_ID, bus = EventBusSubscriber.Bus.GAME)
+    @EventBusSubscriber(modid = MOD_ID)
     public static final class Events {
         private record Pending(ServerLevel level, ChunkPos pos, int tries) {}
 
@@ -50,7 +50,7 @@ public final class DisableRottingMeat {
         }
 
         @SubscribeEvent
-        public static void onChunkLoad(LevelChunkEvent.Load event) {
+               public static void onChunkLoad(ChunkEvent.Load event) {
             if (event.getLevel() instanceof ServerLevel level) {
                 QUEUE.add(new Pending(level, event.getChunk().getPos(), 0));
             }
