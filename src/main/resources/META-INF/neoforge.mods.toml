@@ -28,3 +28,5 @@ type="required"
 versionRange="[1,)"
 ordering="AFTER"
 side="BOTH"
+[[mixins]]
+config="disable_rotting_meat.mixins.json"
